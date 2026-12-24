@@ -1,0 +1,17 @@
+{
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"format": "prettier -w ."
+	},
+	"dependencies": {
+		"@napi-rs/canvas": "^1.2.1",
+		"@netlify/functions": "^7.1.1",
+		"hono": "^5.0.5"
+	},
+	"devDependencies": {
+		"@hyperz111/prettier-config": "^1.1.0",
+		"@types/node": "22",
+		"prettier": "^3.10.3"
+	}
+}
