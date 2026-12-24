@@ -1,0 +1,9 @@
+[functions]
+	directory = "src/functions"
+	node_bundler = "esbuild"
+
+[[redirects]]
+  from = "/"
+  to = "https://github.com/hyperz111/bbratt"
+  status = 302
+  force = true
