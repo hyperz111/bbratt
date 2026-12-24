@@ -8,6 +8,12 @@ importers:
 
   .:
     dependencies:
+      '@hono/netlify':
+        specifier: ^1.0.2
+        version: 1.0.2(hono@5.0.5)
+      '@hono/node-server':
+        specifier: ^2.2.0
+        version: 2.2.0(hono@5.0.5)
       '@napi-rs/canvas':
         specifier: ^1.2.1
         version: 1.2.1
@@ -29,6 +35,18 @@ importers:
         version: 3.10.3
 
 packages:
+
+  '@hono/netlify@1.0.2':
+    resolution: {integrity: sha512-T4bv6/6BSIjchabUqSvi4FuWibamSPb6riO2F235OlQro49wn0f5EM29IucJkKV4kUQb964EJ41bJ/CyEekjgA==}
+    engines: {node: '>=16.9.0'}
+    peerDependencies:
+      hono: '>=4.13.9 || ^5.0.0-0'
+
+  '@hono/node-server@2.2.0':
+    resolution: {integrity: sha512-eRiJ2DMgLE5RPSUmU/MApJpXf5TqK3RnGdqXldPExzX/90FdXN4o92r4TDSXowMSEJ6HSNJB6XfBiuiGsqdP4g==}
+    engines: {node: '>=22.12.0'}
+    peerDependencies:
+      hono: ^4 || ^5.0.0-0
 
   '@hyperz111/prettier-config@1.1.0':
     resolution: {integrity: sha512-ELAAo9G2Q3vOLfnq+ftIwxwZgIfeezEap8Jer6FkJeJtq6XWbHOepAAy3YGLRAZVWCDiEWZu7FClm6II1E0+Dw==}
@@ -265,6 +283,14 @@ packages:
     resolution: {integrity: sha512-msJxIvYDYcoNL+PJsu+7qmpDWsYmAxTY+2TNYXXF0hzBzBk0BMecOqDOG/EckUoKCuKwObfbugIl8QpqHDXeFA==}
 
 snapshots:
+
+  '@hono/netlify@1.0.2(hono@5.0.5)':
+    dependencies:
+      hono: 5.0.5
+
+  '@hono/node-server@2.2.0(hono@5.0.5)':
+    dependencies:
+      hono: 5.0.5
 
   '@hyperz111/prettier-config@1.1.0(prettier@3.10.3)(svelte@5.63.0)':
     dependencies:
