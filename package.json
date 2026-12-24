@@ -2,6 +2,7 @@
 	"private": true,
 	"type": "module",
 	"scripts": {
+		"dev": "node ./src/development.js",
 		"format": "prettier -w ."
 	},
 	"dependencies": {

@@ -11,13 +11,13 @@ const formats = {
 	gif: "image/gif",
 };
 
-const validHexRegex = /^#[\da-f]{6}$/;
+const validHexRegex = /^#[\da-f]{6}$/i;
 
 app.get("/", (c) => {
 	const i = new Generator();
 
 	/** Start Validation */
-	const text = c.req.query("text");
+	const text = c.req.query("text")?.trim();
 	if (!text) {
 		return c.text("Invalid value for `text` query, it must be a string", 400);
 	}
