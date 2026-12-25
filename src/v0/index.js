@@ -50,7 +50,7 @@ app.get("/", (c) => {
 	const buffer = i.generate(text, mime);
 	return c.body(buffer, 200, {
 		"Content-Type": mime,
-		// "Cache-Control": "public, max-age=3600",
+		"Cache-Control": "public, max-age=3600",
 	});
 });
 
