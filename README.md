@@ -20,7 +20,16 @@ Read the API section below for more information.
 
 ### Version 0
 
-We use the query-based options for generation, these are the available options:
+We use the query-based options for generation.
+
+```
+https://bbratt.netlify.app/v0?text=hello+world&type=webp
+	-> text=hello+world&type=webp
+		-> text = "hello world"
+		-> type = "webp"
+```
+
+These are the available options:
 
 - `text` (required): text content
 - `bg` (default: `ffffff`): background HEX color, MUST in `rrggbb` (6 characters only) format.
@@ -31,6 +40,9 @@ We use the query-based options for generation, these are the available options:
   - `webp`
   - `avif`
   - `gif`
+
+> [!NOTE]
+> Some values needs to be **encoded**, see [URL Percent-encoding][https://developer.mozilla.org/en-US/docs/Glossary/Percent-encoding] for more information.
 
 ## License
 
