@@ -1,14 +1,18 @@
 import { Hono } from "hono";
 import { Generator } from "./generate.js";
+import { createHtml } from "./html-template.js";
 
 const app = new Hono();
 
 const formats = {
+	// Images
 	png: "image/png",
 	jpeg: "image/jpeg",
 	webp: "image/webp",
 	avif: "image/avif",
 	gif: "image/gif",
+	// Special
+	html: "text/html; charset=utf-8",
 };
 
 const validHexRegex = /^[\da-f]{6}$/i;
@@ -38,15 +42,20 @@ app.get("/", (c) => {
 		i.config.background = background;
 	}
 
+	/** @type {keyof formats | undefined} */
 	const type = c.req.query("type");
 	if (type !== undefined && !Object.hasOwn(formats, type)) {
 		return c.text(`Invalid value for \`type\` query, it must be on these options: ${Object.keys(formats).join(", ")}`, 400);
 	}
-	const mime = formats[type ?? "png"];
 	/** End Validation */
 
 	i.init();
 
+	if (type === "html") {
+		return c.html(createHtml(new URL(c.req.url), i.config));
+	}
+
+	const mime = formats[type ?? "png"];
 	const buffer = i.generate(text, mime);
 	return c.body(buffer, 200, {
 		"Content-Type": mime,
