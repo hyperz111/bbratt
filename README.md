@@ -42,7 +42,7 @@ These are the available options:
   - `gif`
 
 > [!NOTE]
-> Some values needs to be **encoded**, see [URL Percent-encoding][https://developer.mozilla.org/en-US/docs/Glossary/Percent-encoding] for more information.
+> Some values needs to be **encoded**, see [URL Percent-encoding](https://developer.mozilla.org/en-US/docs/Glossary/Percent-encoding) for more information.
 
 ## License
 
