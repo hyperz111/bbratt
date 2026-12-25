@@ -1,9 +1,15 @@
 import { Canvas, GlobalFonts } from "@napi-rs/canvas";
+import createEmojiRegex from "emoji-regex-xs";
 import arial_narrow from "./arial_narrow.woff.js";
-/** @import { type SKRSContext2D } from '@napi-rs/canvas' */
+import noto_color_emoji from "./NotoColorEmoji.ttf.js";
+/** @import { type SKRSContext2D } from "@napi-rs/canvas" */
 
 const fontFamily = "arial_narrow";
+
 GlobalFonts.register(arial_narrow, fontFamily);
+GlobalFonts.register(noto_color_emoji, "noto-emoji");
+
+const emojiRegex = createEmojiRegex();
 
 class Generator {
 	/** @public */
@@ -33,8 +39,8 @@ class Generator {
 	 */
 	#canvas;
 	/**
-	 * @private
 	 * @type {SKRSContext2D}
+	 * @private
 	 */
 	#context;
 
@@ -49,11 +55,12 @@ class Generator {
 
 	/**
 	 * @param {number} size
+	 * @param {boolean} [isEmoji]
 	 * @private
 	 */
-	#setFont(size) {
+	#setFont(size, isEmoji = false) {
 		const { weight, family } = this.config.font;
-		this.#context.font = `${weight} ${size}px "${family}"`;
+		this.#context.font = isEmoji ? `${size}px "noto-emoji"` : `${weight} ${size}px "${family}"`;
 	}
 
 	/**
@@ -67,12 +74,68 @@ class Generator {
 
 	/**
 	 * @param {string} text
+	 * @returns {Array<{ text: string, isEmoji: boolean }>}
+	 * @private
+	 */
+	#segmentText(text) {
+		const segments = [];
+		let lastIndex = 0;
+
+		for (const match of text.matchAll(emojiRegex)) {
+			const index = match.index;
+
+			if (index > lastIndex) {
+				segments.push({
+					text: text.slice(lastIndex, index),
+					isEmoji: false,
+				});
+			}
+
+			segments.push({
+				text: match[0],
+				isEmoji: true,
+			});
+
+			lastIndex = index + match[0].length;
+		}
+
+		if (lastIndex < text.length) {
+			segments.push({
+				text: text.slice(lastIndex),
+				isEmoji: false,
+			});
+		}
+
+		return segments;
+	}
+
+	/**
+	 * @param {string} text
+	 * @param {number} size
+	 * @returns {number}
+	 * @private
+	 */
+	#measureText(text, size) {
+		let width = 0;
+
+		for (const segment of this.#segmentText(text)) {
+			this.#setFont(size, segment.isEmoji);
+			width += this.#context.measureText(segment.text).width;
+		}
+
+		return width;
+	}
+
+	/**
+	 * @param {string} text
 	 * @param {number} maxWidth
+	 * @param {number} size
 	 * @returns {Array<string>}
 	 * @private
 	 */
-	#wrapText(text, maxWidth) {
+	#wrapText(text, maxWidth, size) {
 		const words = this.#normalizeText(text).split(" ").filter(Boolean);
+
 		if (!words.length) {
 			return [];
 		}
@@ -83,7 +146,7 @@ class Generator {
 		for (const word of words) {
 			const candidate = line ? `${line} ${word}` : word;
 
-			if (line && this.#context.measureText(candidate).width > maxWidth) {
+			if (line && this.#measureText(candidate, size) > maxWidth) {
 				lines.push(line);
 				line = word;
 			} else {
@@ -104,19 +167,18 @@ class Generator {
 	 * @private
 	 */
 	#measure(text, size) {
-		this.#setFont(size);
-
 		const { box, font } = this.config;
+
 		const width = box.width - box.paddingX * 2;
 		const height = box.height - box.paddingY * 2;
 
-		const lines = this.#wrapText(text, width);
+		const lines = this.#wrapText(text, width, size);
 		const lineHeight = size * font.lineHeight;
 		const textHeight = lines.length * lineHeight;
 
 		const longestWord = this.#normalizeText(text)
 			.split(" ")
-			.reduce((max, word) => Math.max(max, this.#context.measureText(word).width), 0);
+			.reduce((max, word) => Math.max(max, this.#measureText(word, size)), 0);
 
 		const fits = longestWord <= width && textHeight <= height;
 
@@ -156,28 +218,32 @@ class Generator {
 	}
 
 	/**
-	 * @param {string} lines
+	 * @param {string} line
 	 * @param {number} x
 	 * @param {number} y
 	 * @param {number} width
+	 * @param {number} size
 	 * @private
 	 */
-	#drawJustifiedLine(line, x, y, width) {
+	#drawJustifiedLine(line, x, y, width, size) {
 		const words = line.split(" ");
 
-		if (words.length < 2) {
-			this.#context.fillText(line, x, y);
-			return;
-		}
-
-		const wordsWidth = words.reduce((sum, word) => sum + this.#context.measureText(word).width, 0);
-
-		const gap = (width - wordsWidth) / (words.length - 1);
+		const wordsWidth = words.reduce((sum, word) => sum + this.#measureText(word, size), 0);
+		const gap = words.length > 1 ? (width - wordsWidth) / (words.length - 1) : 0;
 		let cursorX = x;
 
-		for (const word of words) {
-			this.#context.fillText(word, cursorX, y);
-			cursorX += this.#context.measureText(word).width + gap;
+		for (let index = 0; index < words.length; index++) {
+			const segments = this.#segmentText(words[index]);
+
+			for (const segment of segments) {
+				this.#setFont(size, segment.isEmoji);
+				this.#context.fillText(segment.text, cursorX, y);
+				cursorX += this.#context.measureText(segment.text).width;
+			}
+
+			if (index < words.length - 1) {
+				cursorX += gap;
+			}
 		}
 	}
 
@@ -188,13 +254,14 @@ class Generator {
 		const { box } = this.config;
 
 		const left = (this.config.width - box.width) / 2 + box.paddingX;
-		const top = (this.config.height - box.height) / 2 + box.paddingY;
 
-		this.#setFont(layout.size);
+		const top = (this.config.height - box.height) / 2 + box.paddingY;
 
 		this.#context.fillStyle = `#${this.config.color}`;
 		this.#context.textBaseline = "alphabetic";
 		this.#context.filter = `blur(${this.config.blur}px)`;
+
+		this.#setFont(layout.size);
 
 		const metrics = this.#context.measureText("Mg");
 		const ascent = metrics.actualBoundingBoxAscent;
@@ -205,7 +272,7 @@ class Generator {
 
 		layout.lines.forEach((line, index) => {
 			const y = firstBaseline + index * layout.lineHeight;
-			this.#drawJustifiedLine(line, left, y, layout.width);
+			this.#drawJustifiedLine(line, left, y, layout.width, layout.size);
 		});
 
 		this.#context.filter = "none";

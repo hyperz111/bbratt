@@ -20,6 +20,9 @@ importers:
       '@netlify/functions':
         specifier: ^7.1.1
         version: 7.1.1
+      emoji-regex-xs:
+        specifier: ^2.0.1
+        version: 2.0.1
       hono:
         specifier: ^5.0.5
         version: 5.0.5
@@ -190,6 +193,10 @@ packages:
   devalue@6.0.4:
     resolution: {integrity: sha512-8L3d5HaKt6/wnWKRtwmJu7qrLM6YiGb6mxktIFfgjQzQzIAR5vAZdHioZv/252Pp4SN/xu47oxe7RlwoZzWTTA==}
     engines: {node: '>=18'}
+
+  emoji-regex-xs@2.0.1:
+    resolution: {integrity: sha512-1QFuh8l7LqUcKe24LsPUNzjrzJQ7pgRwp1QMcZ5MX6mFplk2zQ08NVCM84++1cveaUUYtcCYHmeFEuNg16sU4g==}
+    engines: {node: '>=10.0.0'}
 
   esm-env@1.2.2:
     resolution: {integrity: sha512-Epxrv+Nr/CaL4ZcFGPJIYLWFom+YeV1DqMLHJoEd9SYRxNbaFruBwfEX/kkHUJf55j2+TUbmDcmuilbP1TmXHA==}
@@ -400,6 +407,8 @@ snapshots:
   detect-newline@4.0.1: {}
 
   devalue@6.0.4: {}
+
+  emoji-regex-xs@2.0.1: {}
 
   esm-env@1.2.2: {}
 
