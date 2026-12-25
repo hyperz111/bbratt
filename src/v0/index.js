@@ -11,7 +11,7 @@ const formats = {
 	gif: "image/gif",
 };
 
-const validHexRegex = /^#[\da-f]{6}$/i;
+const validHexRegex = /^[\da-f]{6}$/i;
 
 app.get("/", (c) => {
 	const i = new Generator();
@@ -25,7 +25,7 @@ app.get("/", (c) => {
 	const color = c.req.query("fg");
 	if (color) {
 		if (!validHexRegex.test(color)) {
-			return c.text("Invalid value for `color` query, it must be started with `#` and have 6 hex characters", 400);
+			return c.text("Invalid value for `color` query, it must only have 6 hex characters", 400);
 		}
 		i.config.color = color;
 	}
@@ -33,7 +33,7 @@ app.get("/", (c) => {
 	const background = c.req.query("bg");
 	if (background) {
 		if (!validHexRegex.test(background)) {
-			return c.text("Invalid value for `background` query, it must be started with `#` and have 6 hex characters", 400);
+			return c.text("Invalid value for `background` query, it must only have 6 hex characters", 400);
 		}
 		i.config.background = background;
 	}

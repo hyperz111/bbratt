@@ -23,8 +23,8 @@ Read the API section below for more information.
 We use the query-based options for generation, these are the available options:
 
 - `text` (required): text content
-- `bg` (default: `#ffffff`): background color, MUST in `#rrggbb` (6 characters only) format.
-- `fg` (default: `#000000`): foreground color, MUST in `#rrggbb` (6 characters only) format.
+- `bg` (default: `ffffff`): background HEX color, MUST in `rrggbb` (6 characters only) format.
+- `fg` (default: `000000`): foreground HEX color, MUST in `rrggbb` (6 characters only) format.
 - `type` (default: `png`): image type to return, available:
   - `png`
   - `jpeg`

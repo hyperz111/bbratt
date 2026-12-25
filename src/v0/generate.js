@@ -23,8 +23,8 @@ class Generator {
 			maxSize: 170,
 			lineHeight: 1,
 		},
-		background: "#ffffff",
-		color: "#000000",
+		background: "ffffff",
+		color: "000000",
 		blur: 2,
 	};
 	/**
@@ -192,7 +192,7 @@ class Generator {
 
 		this.#setFont(layout.size);
 
-		this.#context.fillStyle = this.config.color;
+		this.#context.fillStyle = `#${this.config.color}`;
 		this.#context.textBaseline = "alphabetic";
 		this.#context.filter = `blur(${this.config.blur}px)`;
 
@@ -220,7 +220,7 @@ class Generator {
 	generate(text, mime) {
 		const normalized = this.#normalizeText(text);
 
-		this.#context.fillStyle = this.config.background;
+		this.#context.fillStyle = `#${this.config.background}`;
 		this.#context.fillRect(0, 0, this.#canvas.width, this.#canvas.height);
 
 		this.#drawText(this.#fitText(normalized));
