@@ -1,9 +1,9 @@
-import { join } from "node:path";
 import { Canvas, GlobalFonts } from "@napi-rs/canvas";
+import arial_narrow from "./arial_narrow.woff.js";
 /** @import { type SKRSContext2D } from '@napi-rs/canvas' */
 
 const fontFamily = "arial_narrow";
-GlobalFonts.registerFromPath(join(import.meta.dirname, "arial_narrow.woff"), fontFamily);
+GlobalFonts.register(arial_narrow, fontFamily);
 
 class Generator {
 	/** @public */
