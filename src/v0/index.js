@@ -52,7 +52,9 @@ app.get("/", (c) => {
 	i.init();
 
 	if (type === "html") {
-		return c.html(createHtml(new URL(c.req.url), i.config));
+		return c.html(createHtml(new URL(c.req.url), i.config), 200, {
+			"Cache-Control": "public, max-age=3600",
+		});
 	}
 
 	const mime = formats[type ?? "png"];
