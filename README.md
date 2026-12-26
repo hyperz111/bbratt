@@ -14,7 +14,7 @@ Now it is possible, just use this endpoint and you will get it.
 https://bbratt.netlify.app/v0?text=hello+world
 ```
 
-Read the API section below for more information.
+Read the [API](#api) section below for more information.
 
 ## API
 
@@ -34,12 +34,13 @@ These are the available options:
 - `text` (required): text content
 - `bg` (default: `ffffff`): background HEX color, MUST in `rrggbb` (6 characters only) format.
 - `fg` (default: `000000`): foreground HEX color, MUST in `rrggbb` (6 characters only) format.
-- `type` (default: `png`): image type to return, available:
-  - `png`
-  - `jpeg`
-  - `webp`
-  - `avif`
-  - `gif`
+- `type` (default: `png`): response type to return, available:
+  - `png` (image) (default)
+  - `jpeg` (image)
+  - `webp` (image)
+  - `avif` (image)
+  - `gif` (image)
+  - `html` (special) (for OpenGraph embedding)
 
 > [!NOTE]
 > Some values needs to be **encoded**, see [URL Percent-encoding](https://developer.mozilla.org/en-US/docs/Glossary/Percent-encoding) for more information.
